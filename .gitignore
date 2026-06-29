@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*backup*
+temp/
+tmp/
+
+# Model files (large)
+roberta/saved_models/
+spacy/saved_models/
+*.bin
+*.pt
+*.pth
+
+# Datasets (optional - comment out if committing data)
+roberta/datasets/
+spacy/datasets/
+*.jsonl
+
+# Large NER datasets
+Urdu NER/
+MK-PUCIT 10 folds/
+
+# Results and logs
+results/
+logs/
+*.csv
+
+# Environment variables
+.env
+.env.local
+settings.local.json
+
+# Node modules (if any)
+node_modules/
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# OS
+Thumbs.db
+.DS_Store

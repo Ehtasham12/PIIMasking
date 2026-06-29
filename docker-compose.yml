@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  pii-pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pii-privacy-pipeline
+    ports:
+      - "7860:7860"    # Gradio UI
+      - "11434:11434"  # Ollama API
+    environment:
+      - GRADIO_SERVER_PORT=7860
+      - OLLAMA_HOST=0.0.0.0:11434
+    volumes:
+      # Persist Ollama model cache (optional, helps on restarts)
+      - ollama_cache:/root/.ollama
+    restart: unless-stopped
+    # Increase startup time for model download
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7860/config"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+volumes:
+  ollama_cache:
+    driver: local
+
+# Usage:
+# docker-compose up --build        # Build and start
+# docker-compose down              # Stop containers
+# docker-compose logs -f           # View logs
+# docker-compose restart           # Restart service

@@ -1,0 +1,101 @@
+════════════════════════════════════════════════════════════════
+  WHERE ARE THE BASH FILES?
+════════════════════════════════════════════════════════════════
+
+📁 PROJECT STRUCTURE
+───────────────────────────────────────────────────────────────
+
+d:\Claude\Presidio\files\
+│
+├── 🔴 run_main_app.sh                    ← MAIN PIPELINE
+│   (2.2K | executable)
+│
+├── roberta\
+│   ├── 🔵 run_app.sh                    ← ROBERTA TRAINING
+│   │   (2.1K | executable)
+│   │
+│   ├── 🟡 manage_roberta.sh             ← DATA MANAGER
+│   │   (13K | executable)
+│   │
+│   ├── roberta_training_app.py
+│   ├── roberta_training_data_enhanced_hf.json
+│   └── roberta_training_stats_enhanced.json
+│
+└── [other files...]
+
+════════════════════════════════════════════════════════════════
+
+✅ QUICK ANSWER: WHERE ARE THEY?
+
+┌─────────────────────────────────────────────────────────────┐
+│ MAIN APP BASH FILE                                          │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│ 📁 Location:  d:\Claude\Presidio\files\                   │
+│ 📄 File:      run_main_app.sh                             │
+│ 🔗 Full Path: d:\Claude\Presidio\files\run_main_app.sh   │
+│                                                             │
+│ 🚀 Run:       ./run_main_app.sh                           │
+│ 🌐 Opens:     http://localhost:7860                       │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│ ROBERTA TRAINING BASH FILE                                  │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│ 📁 Location:  d:\Claude\Presidio\files\roberta\           │
+│ 📄 File:      run_app.sh                                  │
+│ 🔗 Full Path: d:\Claude\Presidio\files\roberta\run_app.sh│
+│                                                             │
+│ 🚀 Run:       cd roberta && ./run_app.sh                 │
+│ 🌐 Opens:     http://localhost:7860                       │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════
+
+💡 REMEMBER:
+
+1. MAIN APP is in ROOT folder
+   └─ ./run_main_app.sh
+
+2. ROBERTA TRAINING is in ROBERTA subfolder
+   └─ ./roberta/run_app.sh
+
+3. DATA MANAGER is also in ROBERTA subfolder
+   └─ ./roberta/manage_roberta.sh
+
+════════════════════════════════════════════════════════════════
+
+🚀 COPY-PASTE COMMANDS:
+
+Run Main Pipeline:
+  cd d:\Claude\Presidio\files && ./run_main_app.sh
+
+Run RoBERTa Training:
+  cd d:\Claude\Presidio\files\roberta && ./run_app.sh
+
+Manage RoBERTa Data:
+  cd d:\Claude\Presidio\files\roberta && ./manage_roberta.sh
+
+════════════════════════════════════════════════════════════════
+
+📋 FILE DETAILS:
+
+1. run_main_app.sh (2.2 KB)
+   ├─ Launches: app.py
+   ├─ Location: Root directory
+   └─ Purpose: Run main PII pipeline
+
+2. roberta/run_app.sh (2.1 KB)
+   ├─ Launches: roberta_training_app.py
+   ├─ Location: roberta folder
+   └─ Purpose: Train RoBERTa models
+
+3. roberta/manage_roberta.sh (13 KB)
+   ├─ Interactive CLI menu
+   ├─ Location: roberta folder
+   └─ Purpose: Manage datasets & models
+
+════════════════════════════════════════════════════════════════

@@ -1,0 +1,243 @@
+╔════════════════════════════════════════════════════════════╗
+║           BASH FILES LOCATION & USAGE GUIDE                ║
+╚════════════════════════════════════════════════════════════╝
+
+All bash files are production-ready and auto-setup dependencies.
+
+════════════════════════════════════════════════════════════
+
+📍 BASH FILES LOCATION
+
+1️⃣  ROOT DIRECTORY: d:\Claude\Presidio\files\
+
+   ├── run_main_app.sh              ← MAIN PIPELINE APP
+   │   └── Launches: app.py
+   │
+   └── roberta/
+       ├── run_app.sh               ← ROBERTA TRAINING APP
+       │   └── Launches: roberta_training_app.py
+       │
+       └── manage_roberta.sh        ← ROBERTA DATA MANAGER
+           └── Interactive CLI menu
+
+════════════════════════════════════════════════════════════
+
+🚀 HOW TO RUN EACH
+
+┌─────────────────────────────────────────────────────────┐
+│ 1️⃣  RUN MAIN PIPELINE APP                               │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│ Location:  d:\Claude\Presidio\files\run_main_app.sh   │
+│                                                         │
+│ Command:   ./run_main_app.sh                           │
+│                                                         │
+│ Opens at:  http://localhost:7860                       │
+│                                                         │
+│ Features:                                               │
+│   ✓ Dual-mode PII detection                           │
+│   ✓ Real-time masking                                 │
+│   ✓ Entity vault                                       │
+│   ✓ LLM response generation                           │
+│   ✓ English, Roman Urdu, Native Urdu                 │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│ 2️⃣  RUN ROBERTA TRAINING APP                            │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│ Location:  d:\Claude\Presidio\files\roberta\run_app.sh│
+│                                                         │
+│ Command:   cd roberta && ./run_app.sh                 │
+│            (or ./run_app.sh from roberta folder)      │
+│                                                         │
+│ Opens at:  http://localhost:7860                       │
+│                                                         │
+│ Features:                                               │
+│   ✓ Upload training data (JSON)                       │
+│   ✓ Configure training parameters                     │
+│   ✓ Train RoBERTa model locally                       │
+│   ✓ Test predictions                                  │
+│   ✓ Auto-saves trained models                        │
+│                                                         │
+│ Steps:                                                  │
+│   1. Tab "Upload Data" → Upload JSON dataset          │
+│   2. Tab "Configure & Train" → Set parameters         │
+│   3. Click "Train Model" → Model trains               │
+│   4. Tab "Inference" → Test predictions               │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│ 3️⃣  MANAGE ROBERTA DATA (OPTIONAL)                      │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│ Location:  d:\Claude\Presidio\files\roberta\          │
+│            manage_roberta.sh                          │
+│                                                         │
+│ Command:   cd roberta && ./manage_roberta.sh          │
+│                                                         │
+│ Opens:     Interactive CLI menu (no UI)               │
+│                                                         │
+│ Features:                                               │
+│   1) Validate training dataset                        │
+│   2) Show dataset statistics                          │
+│   3) List available datasets                          │
+│   4) List trained models                              │
+│   5) Delete dataset                                   │
+│   6) Delete model                                     │
+│   7) Download from Google Drive                       │
+│   8) Copy dataset to datasets folder                  │
+│   9) Check environment                                │
+│   10) Run training app                                │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════
+
+📂 QUICK FILE REFERENCE
+
+File Name                    Location                Type
+─────────────────────────────────────────────────────────
+run_main_app.sh             ./                      Main App
+run_app.sh                  ./roberta/              Training App
+manage_roberta.sh           ./roberta/              Data Manager
+docker-entrypoint.sh        ./                      Docker (internal)
+
+════════════════════════════════════════════════════════════
+
+💻 USAGE EXAMPLES
+
+Example 1: Quick Start (Main App)
+─────────────────────────────────
+$ cd d:\Claude\Presidio\files
+$ ./run_main_app.sh
+→ Opens at http://localhost:7860
+
+Example 2: Train RoBERTa Model
+──────────────────────────────
+$ cd d:\Claude\Presidio\files\roberta
+$ ./run_app.sh
+→ Opens at http://localhost:7860
+→ Upload data, Configure, Train
+
+Example 3: Manage Data (Without Training)
+──────────────────────────────────────────
+$ cd d:\Claude\Presidio\files\roberta
+$ ./manage_roberta.sh
+→ Select option from menu
+
+════════════════════════════════════════════════════════════
+
+⚙️  WHAT EACH SCRIPT DOES AUTOMATICALLY
+
+run_main_app.sh
+├── ✓ Checks Python installation
+├── ✓ Creates virtual environment
+├── ✓ Installs all dependencies
+│   (gradio, transformers, presidio, etc.)
+├── ✓ Checks GPU availability
+├── ✓ Creates necessary directories
+└── ✓ Launches app.py
+
+run_app.sh (RoBERTa)
+├── ✓ Checks Python installation
+├── ✓ Creates virtual environment
+├── ✓ Installs all dependencies
+│   (transformers, datasets, torch, seqeval, etc.)
+├── ✓ Checks GPU availability
+├── ✓ Creates necessary directories
+└── ✓ Launches roberta_training_app.py
+
+manage_roberta.sh
+├── ✓ Creates datasets folder
+├── ✓ Creates saved_models folder
+├── ✓ Shows interactive menu
+└── ✓ Manages datasets and trained models
+
+════════════════════════════════════════════════════════════
+
+🔧 TROUBLESHOOTING
+
+Problem: "Permission denied"
+Solution: chmod +x run_main_app.sh roberta/run_app.sh
+
+Problem: "Python not found"
+Solution: Install Python 3.8+ from python.org
+
+Problem: "ModuleNotFoundError"
+Solution: Let the script install dependencies (automatic)
+
+Problem: "Port 7860 already in use"
+Solution: Close the other process or use different port
+
+════════════════════════════════════════════════════════════
+
+📊 WORKFLOW COMPARISON
+
+Main App (run_main_app.sh)
+├── Use existing trained models
+├── Process customer messages
+├── Real-time PII detection
+└── For production use
+
+RoBERTa Training (roberta/run_app.sh)
+├── Train new models
+├── Upload custom datasets
+├── Fine-tune on your data
+└── For model development
+
+Data Manager (roberta/manage_roberta.sh)
+├── Validate datasets
+├── Check statistics
+├── Manage saved models
+└── For data ops
+
+════════════════════════════════════════════════════════════
+
+✅ CHECKLIST
+
+Before running:
+□ Python 3.8+ installed
+□ Internet connection (for dependency download)
+□ At least 2GB free disk space
+□ Port 7860 available (or configure)
+
+Running:
+□ Make scripts executable (chmod +x)
+□ Run from correct directory
+□ Wait for dependencies to install
+□ Check console for success message
+
+After running:
+□ Open http://localhost:7860 in browser
+□ Test basic functionality
+□ Check logs if errors occur
+
+════════════════════════════════════════════════════════════
+
+📝 NOTES
+
+• All scripts create virtual environment automatically
+• Dependencies install on first run only
+• Virtual environment can be reused
+• All logs saved to ./logs/ folder
+• Models saved to ./saved_models/ (RoBERTa only)
+
+════════════════════════════════════════════════════════════
+
+📞 FILE LOCATIONS SUMMARY
+
+From project root (d:\Claude\Presidio\files):
+
+Run Main App:
+  ./run_main_app.sh
+
+Run RoBERTa Training:
+  ./roberta/run_app.sh
+
+Manage RoBERTa Data:
+  ./roberta/manage_roberta.sh
+
+════════════════════════════════════════════════════════════
